@@ -1,6 +1,7 @@
 package edu.jxust.assignment.controller;
 
-import edu.jxust.assignment.entity.SysUser;
+import edu.jxust.assignment.common.BusinessException;
+import edu.jxust.assignment.common.Result;
 import edu.jxust.assignment.mapper.SysUserMapper;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -17,14 +18,20 @@ public class HelloController {
     }
 
     @GetMapping("/hello")
-    public String hello() {
-        return "在线作业系统后端启动成功";
+    public Result<String> hello() {
+        return Result.success("在线作业系统后端启动成功");
     }
 
     @GetMapping("/users")
-    public List<String> users() {
-        return sysUserMapper.selectList(null).stream()
+    public Result<List<String>> users() {
+        List<String> list = sysUserMapper.selectList(null).stream()
                 .map(u -> u.getUsername() + " " + u.getRealName() + " " + u.getRole())
                 .toList();
+        return Result.success(list);
+    }
+
+    @GetMapping("/error-test")
+    public Result<Void> errorTest() {
+        throw new BusinessException("这是一个业务异常测试");
     }
 }
